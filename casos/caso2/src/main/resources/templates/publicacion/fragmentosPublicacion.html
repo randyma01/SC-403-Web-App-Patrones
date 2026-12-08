@@ -1,0 +1,119 @@
+<!DOCTYPE HTML>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:th="http://wwww.thymeleaf.org" 
+      xmlns:sec="http://thymeleaft.org/extras/spring-security">
+    <head th:replace="~{layout/plantilla :: head}">
+        <title>Examen 2</title>
+    </head>
+    <body>
+        <section th:fragment="listadoPublicaciones" id="publicaciones" class="py-4">
+            <div class="container">
+                <div class="row">
+                    <div class="col-md-9">
+                        <div class="card">
+                            <div class="card-header">
+                                <h4>[[#{publicacion.titulo}]]</h4>
+                            </div>
+                            <div th:if="${publicaciones != null and !publicaciones.empty}">
+                                <table class="table table-striped">
+                                    <thead class="thead-dark">
+                                        <tr>
+                                            <th>[[#{publicacion.idPublicacion}]]</th>
+                                            <th>[[#{publicacion.tituloPublicacion}]]</th>
+                                            <th>[[#{publicacion.paginas}]]</th>
+                                            <th>[[#{publicacion.fechaPublicacion}]]</th>
+                                            <th></th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr th:each="publicacion : ${publicaciones}">
+                                            <td>[[${publicacion.idPublicacion}]]</td>
+                                            <td>[[${publicacion.titulo}]]</td>
+                                            <td>[[${publicacion.paginas}]]</td>
+                                            <td>[[${publicacion.fechaPublicacion}]]</td>
+                                            <td>
+                                                <a sec:authorize="hasRole('ROLE_ADMIN')" th:href="@{/publicacion/modificar/}+${publicacion.idPublicacion}"
+                                                   class="btn btn-success">
+                                                    <i class="fas fa-pencil"></i> [[#{accion.actualizar}]]
+                                                </a>
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                            <div class="text-center p-2" th:if="${publicaciones == null or publicaciones.empty}">
+                                <span th:text="#{publicacion.no_mostrar}">Lista vacía</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-3">                        
+                        <div class="card text-center bg-success text-white mb-3">
+                            <div class="card-body">
+                                <h3>[[#{publicacion.totalPublicaciones}]]</h3>
+                                <h4 class="fs-2">
+                                    <i class="fas fa-book"></i> [[${totalPublicaciones}]]
+                                </h4>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section th:fragment="editarPublicacion">            
+            <form method="POST"
+                  th:action="@{/publicacion/guardar}"
+                  th:object="${publicacion}"
+                  class="was-validated">
+                <input type="hidden" name="idPublicacion" th:field="*{idPublicacion}"/> 
+                <section th:replace="~{publicacion/fragmentosPublicacion :: botonesEditar}"/> 
+                <div id="details"> 
+                    <div class="container">
+                        <div class="row">
+                            <div class="col">
+                                <div class="card">
+                                    <div class="card-header">
+                                        <h4>[[#{accion.actualizar}]]</h4>
+                                    </div>
+                                    <div class="card-body">                                        
+                                        <div class="form-group mb-3">
+                                            <label>[[#{publicacion.tituloPublicacion}]]</label>
+                                            <input type="text" class="form-control" name="titulo" th:field="*{titulo}" required="true"/>
+                                        </div>
+                                        <div class="form-group mb-3">
+                                            <label>[[#{publicacion.paginas}]]</label>
+                                            <input type="number" class="form-control" name="paginas" th:field="*{paginas}" required="true"/>
+                                        </div>
+                                        <div class="form-group mb-3">
+                                            <label>[[#{publicacion.fechaPublicacion}]]</label>
+                                            <input type="date" class="form-control" name="fechaPublicacion" th:field="*{fechaPublicacion}" required="true"/>
+                                        </div>                                        
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </form>
+        </section>
+
+        <section th:fragment="botonesEditar">
+            <div id="actions" class="py-4 mb-4 bg-light">
+                <div class="container">
+                    <div class="row">
+                        <div class="d-grid col-md-2 mx-auto">
+                            <a th:href="@{/publicacion/listado}" class="btn btn-light btn-block">
+                                <i class="fas fa-arrow-left"></i> [[#{accion.regresar}]]
+                            </a>
+                        </div>
+                        <div class="d-grid col-md-2 mx-auto">
+                            <button type="submit" class="btn btn-success btn-block">
+                                <i class="fas fa-check"></i> [[#{accion.guardar}]]
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </body>
+</html>

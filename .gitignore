@@ -26,5 +26,8 @@ replay_pid*
 # Misc
 .DS_Store
 
+# Maven build output
+target/
+
 # Firebase secret keys
 **/firebase/*.json
